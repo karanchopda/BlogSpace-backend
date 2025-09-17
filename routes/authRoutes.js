@@ -5,7 +5,6 @@ import User from "../models/User.js";
 
 const router = express.Router();
 
-// Register
 router.post("/register", async (req, res) => {
   try {
     const { username, email, password } = req.body;
@@ -27,7 +26,6 @@ router.post("/register", async (req, res) => {
   }
 });
 
-// Login
 router.post("/login", async (req, res) => {
   try {
     const { email, password } = req.body;

@@ -3,9 +3,7 @@ import multer from "multer";
 import Image from "../models/Image.js";
 
 const router = express.Router();
-const upload = multer(); // store in memory
-
-// Upload image
+const upload = multer(); 
 router.post("/", upload.single("image"), async (req, res) => {
   try {
     if (!req.file) {
@@ -26,7 +24,6 @@ router.post("/", upload.single("image"), async (req, res) => {
   }
 });
 
-// Get image by ID
 router.get("/:id", async (req, res) => {
   try {
     const image = await Image.findById(req.params.id);

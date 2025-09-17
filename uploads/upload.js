@@ -5,10 +5,9 @@ import Blog from "../models/Blog.js";
 
 const router = express.Router();
 
-// ---------------- MULTER CONFIG ----------------
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
-    cb(null, "uploads/"); // ensure this folder exists
+    cb(null, "uploads/"); 
   },
   filename: (req, file, cb) => {
     const uniqueName = Date.now() + "-" + Math.round(Math.random() * 1e9);
@@ -17,7 +16,6 @@ const storage = multer.diskStorage({
 });
 const upload = multer({ storage });
 
-// ---------------- CREATE BLOG ----------------
 router.post("/", upload.single("image"), async (req, res) => {
   try {
     console.log("req.body:", req.body);
@@ -46,7 +44,6 @@ router.post("/", upload.single("image"), async (req, res) => {
   }
 });
 
-// ---------------- GET ALL BLOGS ----------------
 router.get("/", async (req, res) => {
   try {
     const blogs = await Blog.find();

@@ -1,14 +1,26 @@
 import mongoose from "mongoose";
 
-const blogSchema = new mongoose.Schema(
+const commentSchema = new mongoose.Schema(
   {
-    title: { type: String, required: true },
-    content: { type: String, required: true },
-    category: { type: String, default: "General" },
-    image: { type: String }, // path to uploaded file
-    author: { type: String }, // store user ID
+    user: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
+    text: { type: String, required: true },
   },
   { timestamps: true }
 );
 
-export default mongoose.model("Blog", blogSchema);
+const blogSchema = new mongoose.Schema(
+  {
+    title: { type: String, required: true },
+    content: { type: String, required: true },
+    category: { type: String },
+    image: { type: String, default: null },
+    author: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
+    likes: [{ type: mongoose.Schema.Types.ObjectId, ref: "User" }],
+    comments: [commentSchema],
+  },
+  { timestamps: true }
+);
+
+const Blog = mongoose.model("Blog", blogSchema);
+
+export default Blog;
